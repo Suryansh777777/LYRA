@@ -1,0 +1,46 @@
+.container {
+    position: fixed;
+    right: 0;
+    top: 0;
+    width: 2px;
+    height: 100vh;
+    background: rgba(139, 115, 85, 0.2);
+    z-index: 9998;
+}
+
+.progress {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: linear-gradient(180deg,
+            var(--champagne-gold) 0%,
+            #F5E6C8 50%,
+            var(--champagne-gold) 100%);
+    transition: height 0.1s ease-out;
+}
+
+.complete {
+    animation: completion-shimmer 0.6s ease-out forwards;
+}
+
+@keyframes completion-shimmer {
+    0% {
+        box-shadow: 0 0 10px var(--champagne-gold);
+    }
+
+    50% {
+        box-shadow: 0 0 30px var(--champagne-gold), 0 0 60px rgba(212, 175, 106, 0.5);
+    }
+
+    100% {
+        box-shadow: 0 0 10px var(--champagne-gold);
+    }
+}
+
+/* Hide on mobile */
+@media (max-width: 768px) {
+    .container {
+        display: none;
+    }
+}

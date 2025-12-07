@@ -1,0 +1,85 @@
+.legacy {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--midnight-velvet);
+    position: relative;
+    padding: var(--space-lg) var(--space-md);
+}
+
+.container {
+    position: relative;
+    width: 100%;
+    max-width: 1200px;
+}
+
+.svg {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+.svgText {
+    font-family: var(--font-heading);
+    font-size: 48px;
+    font-weight: 400;
+    fill: transparent;
+}
+
+.italic {
+    font-style: italic;
+    font-family: var(--font-subheading);
+}
+
+/* Fallback for reduced motion */
+.fallbackText {
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 6vw, 4rem);
+    font-weight: 400;
+    color: var(--champagne-gold);
+    text-align: center;
+    line-height: 1.3;
+}
+
+.fallbackText em {
+    font-family: var(--font-subheading);
+    font-style: italic;
+}
+
+/* Sparkle at end */
+.sparkle {
+    position: absolute;
+    bottom: 25%;
+    right: 15%;
+    width: 6px;
+    height: 6px;
+    background: white;
+    border-radius: 50%;
+    opacity: 0;
+    animation: sparkle-pulse 2s ease-in-out infinite;
+    animation-delay: 2s;
+    box-shadow:
+        0 0 10px white,
+        0 0 20px rgba(255, 255, 255, 0.5);
+}
+
+@keyframes sparkle-pulse {
+
+    0%,
+    100% {
+        opacity: 0;
+        transform: scale(0);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@media (max-width: 768px) {
+    .svgText {
+        font-size: 28px;
+    }
+}

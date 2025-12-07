@@ -1,0 +1,71 @@
+.cursor,
+.cursorDot {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 99999;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.visible {
+    opacity: 1;
+}
+
+/* Default State - Hollow Gold Circle */
+.cursor {
+    width: 40px;
+    height: 40px;
+    margin-left: -20px;
+    margin-top: -20px;
+    border: 2px solid var(--champagne-gold);
+    border-radius: 50%;
+    transition:
+        width 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+        height 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+        margin 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+        background 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+        border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+        box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Small Dot - follows mouse exactly */
+.cursorDot {
+    width: 4px;
+    height: 4px;
+    margin-left: -2px;
+    margin-top: -2px;
+    background: var(--champagne-gold);
+    border-radius: 50%;
+}
+
+/* Product State - Spotlight */
+.cursor.product {
+    width: 80px;
+    height: 80px;
+    margin-left: -40px;
+    margin-top: -40px;
+    background: radial-gradient(circle, rgba(212, 175, 106, 0.15) 0%, transparent 70%);
+    border-color: rgba(212, 175, 106, 0.5);
+    box-shadow: 0 0 40px rgba(212, 175, 106, 0.2);
+}
+
+/* CTA State - Magnetic Dot */
+.cursor.cta {
+    width: 12px;
+    height: 12px;
+    margin-left: -6px;
+    margin-top: -6px;
+    background: var(--champagne-gold);
+    border-color: var(--champagne-gold);
+}
+
+/* Hide on touch devices */
+@media (hover: none) and (pointer: coarse) {
+
+    .cursor,
+    .cursorDot {
+        display: none;
+    }
+}

@@ -1,0 +1,238 @@
+.signature {
+    min-height: 100vh;
+    background: linear-gradient(180deg, var(--deep-onyx) 0%, var(--midnight-velvet) 100%);
+    padding: var(--space-xl) var(--space-md);
+}
+
+.header {
+    text-align: center;
+    margin-bottom: var(--space-xl);
+}
+
+.label {
+    font-family: var(--font-ui);
+    font-size: var(--text-xs);
+    font-weight: 300;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--champagne-gold);
+    display: block;
+    margin-bottom: var(--space-sm);
+}
+
+.title {
+    font-family: var(--font-heading);
+    font-size: var(--text-4xl);
+    font-weight: 400;
+    color: var(--pearl-white);
+}
+
+/* Product grid */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-lg);
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+    .grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-md);
+    }
+}
+
+.productWrapper {
+    cursor: none;
+}
+
+.sparkleContainer {
+    width: 100%;
+}
+
+.product {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: var(--space-lg);
+    transition: filter 0.4s ease;
+}
+
+/* Circular frame */
+.frame {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin-bottom: var(--space-md);
+}
+
+@media (min-width: 768px) {
+    .frame {
+        width: 250px;
+        height: 250px;
+    }
+}
+
+.productVisual {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+}
+
+.rotatingRing {
+    position: absolute;
+    inset: -2px;
+    border: 1px solid transparent;
+    border-top-color: var(--champagne-gold);
+    border-radius: 50%;
+    opacity: 0.5;
+}
+
+.productInfo {
+    text-align: center;
+}
+
+.productName {
+    font-family: var(--font-heading);
+    font-size: var(--text-xl);
+    font-weight: 400;
+    color: var(--champagne-gold);
+    margin-bottom: var(--space-xs);
+}
+
+.productPrice {
+    font-family: var(--font-ui);
+    font-size: var(--text-sm);
+    font-weight: 300;
+    letter-spacing: 0.1em;
+    color: var(--pearl-white);
+    opacity: 0.7;
+}
+
+.spotlight {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at center 30%,
+            rgba(212, 175, 106, 0.15) 0%,
+            transparent 60%);
+    pointer-events: none;
+}
+
+/* Modal */
+.modalOverlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 1000;
+    cursor: none;
+}
+
+.modal {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    max-height: 90vh;
+    background: linear-gradient(180deg, var(--deep-onyx) 0%, var(--midnight-velvet) 100%);
+    border: 1px solid rgba(212, 175, 106, 0.2);
+    border-bottom: none;
+    border-radius: 24px 24px 0 0;
+    padding: var(--space-xl);
+    overflow-y: auto;
+}
+
+.modalProduct {
+    display: flex;
+    justify-content: center;
+    margin-bottom: var(--space-lg);
+}
+
+.modalProductVisual {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+}
+
+.modalContent {
+    text-align: center;
+}
+
+.modalTitle {
+    font-family: var(--font-heading);
+    font-size: var(--text-3xl);
+    font-weight: 400;
+    color: var(--champagne-gold);
+    margin-bottom: var(--space-xs);
+}
+
+.modalPrice {
+    font-family: var(--font-ui);
+    font-size: var(--text-lg);
+    font-weight: 300;
+    letter-spacing: 0.1em;
+    color: var(--pearl-white);
+    display: block;
+    margin-bottom: var(--space-md);
+}
+
+.modalDescription {
+    font-family: var(--font-subheading);
+    font-size: var(--text-base);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--pearl-white);
+    opacity: 0.8;
+    line-height: 1.7;
+    margin-bottom: var(--space-lg);
+}
+
+.specs {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-lg);
+}
+
+.specs li {
+    font-family: var(--font-ui);
+    font-size: var(--text-xs);
+    font-weight: 300;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--antiqued-brass);
+    padding: var(--space-xs) var(--space-sm);
+    border: 1px solid var(--antiqued-brass);
+}
+
+.modalCTA {
+    margin-top: var(--space-md);
+}
+
+.closeButton {
+    position: absolute;
+    top: var(--space-md);
+    right: var(--space-md);
+    width: 40px;
+    height: 40px;
+    background: transparent;
+    border: 1px solid var(--antiqued-brass);
+    border-radius: 50%;
+    color: var(--pearl-white);
+    font-size: var(--text-xl);
+    cursor: none;
+    transition: all 0.3s ease;
+}
+
+.closeButton:hover {
+    border-color: var(--champagne-gold);
+    color: var(--champagne-gold);
+}
